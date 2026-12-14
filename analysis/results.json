@@ -1,0 +1,1600 @@
+{
+ "generated_by": "analysis/run_analysis.py",
+ "equations": [
+  {
+   "key": "removal_N",
+   "label": "果实氮带走量",
+   "group": "fruit_nutrient_removal",
+   "source": "表2",
+   "a": -48.976,
+   "b": 65.859,
+   "c": 28.176,
+   "r2": 0.89,
+   "p": 0.034,
+   "x_unit": "纯N kg/株",
+   "y_unit": "g/株",
+   "vertex_x": 0.6724,
+   "vertex_y": 50.3165,
+   "in_range": true,
+   "interior_max": true,
+   "reported_optimum": 0.67,
+   "delta": 0.0024,
+   "status": "match"
+  },
+  {
+   "key": "removal_P2O5",
+   "label": "果实磷带走量 (P₂O₅)",
+   "group": "fruit_nutrient_removal",
+   "source": "表2",
+   "a": -13.444,
+   "b": 17.035,
+   "c": 9.4192,
+   "r2": 0.88,
+   "p": 0.039,
+   "x_unit": "纯N kg/株",
+   "y_unit": "g/株",
+   "vertex_x": 0.6336,
+   "vertex_y": 14.8155,
+   "in_range": true,
+   "interior_max": true,
+   "reported_optimum": 0.63,
+   "delta": 0.0036,
+   "status": "match"
+  },
+  {
+   "key": "removal_K2O",
+   "label": "果实钾带走量 (K₂O)",
+   "group": "fruit_nutrient_removal",
+   "source": "表2",
+   "a": -55.59,
+   "b": 74.182,
+   "c": 32.222,
+   "r2": 0.88,
+   "p": 0.045,
+   "x_unit": "纯N kg/株",
+   "y_unit": "g/株",
+   "vertex_x": 0.6672,
+   "vertex_y": 56.97,
+   "in_range": true,
+   "interior_max": true,
+   "reported_optimum": 0.67,
+   "delta": -0.0028,
+   "status": "match"
+  },
+  {
+   "key": "single_fruit_weight",
+   "label": "单果质量",
+   "group": "fruit_size",
+   "source": "图9",
+   "a": -44.204,
+   "b": 69.042,
+   "c": 175.95,
+   "r2": 0.73,
+   "p": 0.137,
+   "x_unit": "纯N kg/株",
+   "y_unit": "g",
+   "vertex_x": 0.7809,
+   "vertex_y": 202.9091,
+   "in_range": true,
+   "interior_max": true,
+   "reported_optimum": 0.78,
+   "delta": 0.0009,
+   "status": "match"
+  },
+  {
+   "key": "yield",
+   "label": "株产",
+   "group": "yield",
+   "source": "图9",
+   "a": -32.342,
+   "b": 43.469,
+   "c": 20.857,
+   "r2": 0.82,
+   "p": 0.077,
+   "x_unit": "纯N kg/株",
+   "y_unit": "kg/株",
+   "vertex_x": 0.672,
+   "vertex_y": 35.463,
+   "in_range": true,
+   "interior_max": true,
+   "reported_optimum": 0.67,
+   "delta": 0.002,
+   "status": "match"
+  },
+  {
+   "key": "vc",
+   "label": "维生素 C",
+   "group": "quality",
+   "source": "图10",
+   "a": -78.037,
+   "b": 134.58,
+   "c": 539.16,
+   "r2": 0.95,
+   "p": 0.012,
+   "x_unit": "纯N kg/株",
+   "y_unit": "mg/L",
+   "vertex_x": 0.8623,
+   "vertex_y": 597.183,
+   "in_range": true,
+   "interior_max": true,
+   "reported_optimum": 0.86,
+   "delta": 0.0023,
+   "status": "match"
+  },
+  {
+   "key": "anthocyanin",
+   "label": "花色苷",
+   "group": "quality",
+   "source": "图10",
+   "a": -12.877,
+   "b": 18.48,
+   "c": 5.8258,
+   "r2": 0.81,
+   "p": 0.083,
+   "x_unit": "纯N kg/株",
+   "y_unit": "mg/L",
+   "vertex_x": 0.7176,
+   "vertex_y": 12.456,
+   "in_range": true,
+   "interior_max": true,
+   "reported_optimum": 0.72,
+   "delta": -0.0024,
+   "status": "match"
+  },
+  {
+   "key": "spring_leaf_dm",
+   "label": "春梢叶片干物质量",
+   "group": "vegetative",
+   "source": "正文2.1",
+   "a": -856.03,
+   "b": 2242.5,
+   "c": 1713.6,
+   "r2": 0.97,
+   "p": 0.006,
+   "x_unit": "纯N kg/株",
+   "y_unit": "g/株",
+   "vertex_x": 1.3098,
+   "vertex_y": 3182.2419,
+   "in_range": true,
+   "interior_max": true,
+   "reported_optimum": 1.31,
+   "delta": -0.0002,
+   "status": "match"
+  },
+  {
+   "key": "spring_twig_dm",
+   "label": "春梢枝条干物质量",
+   "group": "vegetative",
+   "source": "正文2.1",
+   "a": -20.064,
+   "b": 276.5,
+   "c": 383.02,
+   "r2": 0.92,
+   "p": 0.0023,
+   "x_unit": "纯N kg/株",
+   "y_unit": "g/株",
+   "vertex_x": 6.8905,
+   "vertex_y": 1335.6248,
+   "in_range": false,
+   "interior_max": false,
+   "reported_optimum": null,
+   "delta": null,
+   "status": "no_reported"
+  },
+  {
+   "key": "autumn_leaf_dm",
+   "label": "秋梢叶片干物质量",
+   "group": "vegetative",
+   "source": "正文2.1",
+   "a": 348.16,
+   "b": 385.86,
+   "c": 847.52,
+   "r2": 0.97,
+   "p": 0.005,
+   "x_unit": "纯N kg/株",
+   "y_unit": "g/株",
+   "vertex_x": -0.5541,
+   "vertex_y": 740.6094,
+   "in_range": false,
+   "interior_max": false,
+   "reported_optimum": null,
+   "delta": null,
+   "status": "no_reported"
+  },
+  {
+   "key": "autumn_twig_dm",
+   "label": "秋梢枝条干物质量",
+   "group": "vegetative",
+   "source": "正文2.1",
+   "a": 135.46,
+   "b": 73.259,
+   "c": 222.31,
+   "r2": 0.96,
+   "p": 0.007,
+   "x_unit": "纯N kg/株",
+   "y_unit": "g/株",
+   "vertex_x": -0.2704,
+   "vertex_y": 212.4051,
+   "in_range": false,
+   "interior_max": false,
+   "reported_optimum": null,
+   "delta": null,
+   "status": "no_reported"
+  },
+  {
+   "key": "spring_leaf_N_uptake",
+   "label": "春梢叶片吸氮量",
+   "group": "vegetative",
+   "source": "正文2.1",
+   "a": -27.601,
+   "b": 63.512,
+   "c": 40.467,
+   "r2": 0.84,
+   "p": null,
+   "x_unit": "纯N kg/株",
+   "y_unit": "g/株",
+   "vertex_x": 1.1505,
+   "vertex_y": 77.0035,
+   "in_range": true,
+   "interior_max": true,
+   "reported_optimum": 1.15,
+   "delta": 0.0005,
+   "status": "match"
+  }
+ ],
+ "recommended": {
+  "low": 0.63,
+  "high": 0.86,
+  "low_exact": 0.6336,
+  "high_exact": 0.8623,
+  "low_source": "removal_P2O5",
+  "high_source": "vc",
+  "matches_paper": true
+ },
+ "treatment_ladder": [
+  {
+   "id": "N0",
+   "urea": 0.0,
+   "pureN": 0.0,
+   "check_pureN": true,
+   "pureN_per_ha": 0.0
+  },
+  {
+   "id": "N1",
+   "urea": 1.0,
+   "pureN": 0.46,
+   "check_pureN": true,
+   "pureN_per_ha": 304.0
+  },
+  {
+   "id": "N2",
+   "urea": 1.5,
+   "pureN": 0.69,
+   "check_pureN": true,
+   "pureN_per_ha": 455.0
+  },
+  {
+   "id": "N3",
+   "urea": 2.0,
+   "pureN": 0.92,
+   "check_pureN": true,
+   "pureN_per_ha": 607.0
+  },
+  {
+   "id": "N4",
+   "urea": 2.5,
+   "pureN": 1.15,
+   "check_pureN": true,
+   "pureN_per_ha": 759.0
+  },
+  {
+   "id": "N5",
+   "urea": 3.0,
+   "pureN": 1.38,
+   "check_pureN": true,
+   "pureN_per_ha": 911.0
+  }
+ ],
+ "use": {
+  "urea_low": 1.37,
+  "urea_high": 1.87,
+  "pureN_ha_low": 416.0,
+  "pureN_ha_high": 568.0,
+  "urea_saving_vs_N5_pct": [
+   -54.3,
+   -37.7
+  ],
+  "urea_saving_vs_N4_pct": [
+   -45.2,
+   -25.2
+  ],
+  "urea_saving_vs_N3_pct": [
+   -31.5,
+   -6.5
+  ],
+  "N2_inside": true,
+  "cited_ha_benchmark": "文中引用：柑橘园纯N投入一般 150–300 kg/hm²；三峡库区 2010 年平均 409.7 kg/hm²",
+  "note": "0.63–0.86 kg/株 × 660 株/hm² = 416–568 kg 纯N/hm²，高于文中引用的 150–300 kg/hm² 经验值。"
+ },
+ "changes": {
+  "T1_shoot_uptake": {
+   "spring_leaf_N": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 40.39,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 59.55,
+      "pct_vs_N0": 47.4
+     },
+     {
+      "treat": "N2",
+      "mean": 81.81,
+      "pct_vs_N0": 102.6
+     },
+     {
+      "treat": "N3",
+      "mean": 70.47,
+      "pct_vs_N0": 74.5
+     },
+     {
+      "treat": "N4",
+      "mean": 72.79,
+      "pct_vs_N0": 80.2
+     },
+     {
+      "treat": "N5",
+      "mean": 78.54,
+      "pct_vs_N0": 94.5
+     }
+    ],
+    "max": {
+     "treat": "N2",
+     "mean": 81.81
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 40.39
+    }
+   },
+   "spring_leaf_P2O5": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 5.42,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 7.83,
+      "pct_vs_N0": 44.5
+     },
+     {
+      "treat": "N2",
+      "mean": 9.2,
+      "pct_vs_N0": 69.7
+     },
+     {
+      "treat": "N3",
+      "mean": 9.67,
+      "pct_vs_N0": 78.4
+     },
+     {
+      "treat": "N4",
+      "mean": 9.61,
+      "pct_vs_N0": 77.3
+     },
+     {
+      "treat": "N5",
+      "mean": 9.29,
+      "pct_vs_N0": 71.4
+     }
+    ],
+    "max": {
+     "treat": "N3",
+     "mean": 9.67
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 5.42
+    }
+   },
+   "spring_leaf_K2O": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 16.9,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 26.28,
+      "pct_vs_N0": 55.5
+     },
+     {
+      "treat": "N2",
+      "mean": 25.97,
+      "pct_vs_N0": 53.7
+     },
+     {
+      "treat": "N3",
+      "mean": 36.2,
+      "pct_vs_N0": 114.2
+     },
+     {
+      "treat": "N4",
+      "mean": 36.08,
+      "pct_vs_N0": 113.5
+     },
+     {
+      "treat": "N5",
+      "mean": 37.02,
+      "pct_vs_N0": 119.1
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 37.02
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 16.9
+    }
+   },
+   "spring_twig_N": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 4.26,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 5.08,
+      "pct_vs_N0": 19.2
+     },
+     {
+      "treat": "N2",
+      "mean": 6.71,
+      "pct_vs_N0": 57.5
+     },
+     {
+      "treat": "N3",
+      "mean": 6.62,
+      "pct_vs_N0": 55.4
+     },
+     {
+      "treat": "N4",
+      "mean": 7.12,
+      "pct_vs_N0": 67.1
+     },
+     {
+      "treat": "N5",
+      "mean": 7.86,
+      "pct_vs_N0": 84.5
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 7.86
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 4.26
+    }
+   },
+   "spring_twig_P2O5": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 0.97,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 1.35,
+      "pct_vs_N0": 39.2
+     },
+     {
+      "treat": "N2",
+      "mean": 1.44,
+      "pct_vs_N0": 48.5
+     },
+     {
+      "treat": "N3",
+      "mean": 1.55,
+      "pct_vs_N0": 59.8
+     },
+     {
+      "treat": "N4",
+      "mean": 1.62,
+      "pct_vs_N0": 67.0
+     },
+     {
+      "treat": "N5",
+      "mean": 1.63,
+      "pct_vs_N0": 68.0
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 1.63
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 0.97
+    }
+   },
+   "spring_twig_K2O": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 2.0,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 3.03,
+      "pct_vs_N0": 51.5
+     },
+     {
+      "treat": "N2",
+      "mean": 3.5,
+      "pct_vs_N0": 75.0
+     },
+     {
+      "treat": "N3",
+      "mean": 3.29,
+      "pct_vs_N0": 64.5
+     },
+     {
+      "treat": "N4",
+      "mean": 4.04,
+      "pct_vs_N0": 102.0
+     },
+     {
+      "treat": "N5",
+      "mean": 3.76,
+      "pct_vs_N0": 88.0
+     }
+    ],
+    "max": {
+     "treat": "N4",
+     "mean": 4.04
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 2.0
+    }
+   },
+   "autumn_leaf_N": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 18.97,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 19.86,
+      "pct_vs_N0": 4.7
+     },
+     {
+      "treat": "N2",
+      "mean": 22.61,
+      "pct_vs_N0": 19.2
+     },
+     {
+      "treat": "N3",
+      "mean": 33.49,
+      "pct_vs_N0": 76.5
+     },
+     {
+      "treat": "N4",
+      "mean": 34.66,
+      "pct_vs_N0": 82.7
+     },
+     {
+      "treat": "N5",
+      "mean": 46.88,
+      "pct_vs_N0": 147.1
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 46.88
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 18.97
+    }
+   },
+   "autumn_leaf_P2O5": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 5.17,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 3.67,
+      "pct_vs_N0": -29.0
+     },
+     {
+      "treat": "N2",
+      "mean": 4.68,
+      "pct_vs_N0": -9.5
+     },
+     {
+      "treat": "N3",
+      "mean": 6.82,
+      "pct_vs_N0": 31.9
+     },
+     {
+      "treat": "N4",
+      "mean": 7.75,
+      "pct_vs_N0": 49.9
+     },
+     {
+      "treat": "N5",
+      "mean": 9.17,
+      "pct_vs_N0": 77.4
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 9.17
+    },
+    "min": {
+     "treat": "N1",
+     "mean": 3.67
+    }
+   },
+   "autumn_leaf_K2O": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 12.66,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 8.88,
+      "pct_vs_N0": -29.9
+     },
+     {
+      "treat": "N2",
+      "mean": 11.23,
+      "pct_vs_N0": -11.3
+     },
+     {
+      "treat": "N3",
+      "mean": 16.98,
+      "pct_vs_N0": 34.1
+     },
+     {
+      "treat": "N4",
+      "mean": 19.64,
+      "pct_vs_N0": 55.1
+     },
+     {
+      "treat": "N5",
+      "mean": 20.14,
+      "pct_vs_N0": 59.1
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 20.14
+    },
+    "min": {
+     "treat": "N1",
+     "mean": 8.88
+    }
+   },
+   "autumn_twig_N": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 2.48,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 2.92,
+      "pct_vs_N0": 17.7
+     },
+     {
+      "treat": "N2",
+      "mean": 3.14,
+      "pct_vs_N0": 26.6
+     },
+     {
+      "treat": "N3",
+      "mean": 4.54,
+      "pct_vs_N0": 83.1
+     },
+     {
+      "treat": "N4",
+      "mean": 4.66,
+      "pct_vs_N0": 87.9
+     },
+     {
+      "treat": "N5",
+      "mean": 6.22,
+      "pct_vs_N0": 150.8
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 6.22
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 2.48
+    }
+   },
+   "autumn_twig_P2O5": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 0.98,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 0.71,
+      "pct_vs_N0": -27.6
+     },
+     {
+      "treat": "N2",
+      "mean": 0.8,
+      "pct_vs_N0": -18.4
+     },
+     {
+      "treat": "N3",
+      "mean": 1.3,
+      "pct_vs_N0": 32.7
+     },
+     {
+      "treat": "N4",
+      "mean": 1.32,
+      "pct_vs_N0": 34.7
+     },
+     {
+      "treat": "N5",
+      "mean": 1.6,
+      "pct_vs_N0": 63.3
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 1.6
+    },
+    "min": {
+     "treat": "N1",
+     "mean": 0.71
+    }
+   },
+   "autumn_twig_K2O": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 2.12,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 1.5,
+      "pct_vs_N0": -29.2
+     },
+     {
+      "treat": "N2",
+      "mean": 2.07,
+      "pct_vs_N0": -2.4
+     },
+     {
+      "treat": "N3",
+      "mean": 3.28,
+      "pct_vs_N0": 54.7
+     },
+     {
+      "treat": "N4",
+      "mean": 3.59,
+      "pct_vs_N0": 69.3
+     },
+     {
+      "treat": "N5",
+      "mean": 3.91,
+      "pct_vs_N0": 84.4
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 3.91
+    },
+    "min": {
+     "treat": "N1",
+     "mean": 1.5
+    }
+   }
+  },
+  "T3_soil": {
+   "bd": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 1.42,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 1.4,
+      "pct_vs_N0": -1.4
+     },
+     {
+      "treat": "N2",
+      "mean": 1.52,
+      "pct_vs_N0": 7.0
+     },
+     {
+      "treat": "N3",
+      "mean": 1.35,
+      "pct_vs_N0": -4.9
+     },
+     {
+      "treat": "N4",
+      "mean": 1.46,
+      "pct_vs_N0": 2.8
+     },
+     {
+      "treat": "N5",
+      "mean": 1.42,
+      "pct_vs_N0": 0.0
+     }
+    ],
+    "max": {
+     "treat": "N2",
+     "mean": 1.52
+    },
+    "min": {
+     "treat": "N3",
+     "mean": 1.35
+    }
+   },
+   "om": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 12.0,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 10.07,
+      "pct_vs_N0": -16.1
+     },
+     {
+      "treat": "N2",
+      "mean": 8.72,
+      "pct_vs_N0": -27.3
+     },
+     {
+      "treat": "N3",
+      "mean": 9.5,
+      "pct_vs_N0": -20.8
+     },
+     {
+      "treat": "N4",
+      "mean": 6.91,
+      "pct_vs_N0": -42.4
+     },
+     {
+      "treat": "N5",
+      "mean": 6.71,
+      "pct_vs_N0": -44.1
+     }
+    ],
+    "max": {
+     "treat": "N0",
+     "mean": 12.0
+    },
+    "min": {
+     "treat": "N5",
+     "mean": 6.71
+    }
+   },
+   "avN": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 55.91,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 56.68,
+      "pct_vs_N0": 1.4
+     },
+     {
+      "treat": "N2",
+      "mean": 60.1,
+      "pct_vs_N0": 7.5
+     },
+     {
+      "treat": "N3",
+      "mean": 71.79,
+      "pct_vs_N0": 28.4
+     },
+     {
+      "treat": "N4",
+      "mean": 79.24,
+      "pct_vs_N0": 41.7
+     },
+     {
+      "treat": "N5",
+      "mean": 81.13,
+      "pct_vs_N0": 45.1
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 81.13
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 55.91
+    }
+   },
+   "avP": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 56.5,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 52.04,
+      "pct_vs_N0": -7.9
+     },
+     {
+      "treat": "N2",
+      "mean": 68.83,
+      "pct_vs_N0": 21.8
+     },
+     {
+      "treat": "N3",
+      "mean": 72.32,
+      "pct_vs_N0": 28.0
+     },
+     {
+      "treat": "N4",
+      "mean": 116.08,
+      "pct_vs_N0": 105.5
+     },
+     {
+      "treat": "N5",
+      "mean": 130.24,
+      "pct_vs_N0": 130.5
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 130.24
+    },
+    "min": {
+     "treat": "N1",
+     "mean": 52.04
+    }
+   },
+   "avK": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 163.26,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 249.95,
+      "pct_vs_N0": 53.1
+     },
+     {
+      "treat": "N2",
+      "mean": 261.51,
+      "pct_vs_N0": 60.2
+     },
+     {
+      "treat": "N3",
+      "mean": 348.96,
+      "pct_vs_N0": 113.7
+     },
+     {
+      "treat": "N4",
+      "mean": 297.41,
+      "pct_vs_N0": 82.2
+     },
+     {
+      "treat": "N5",
+      "mean": 246.96,
+      "pct_vs_N0": 51.3
+     }
+    ],
+    "max": {
+     "treat": "N3",
+     "mean": 348.96
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 163.26
+    }
+   }
+  },
+  "T4_shape": {
+   "vd": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 69.28,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 70.83,
+      "pct_vs_N0": 2.2
+     },
+     {
+      "treat": "N2",
+      "mean": 73.22,
+      "pct_vs_N0": 5.7
+     },
+     {
+      "treat": "N3",
+      "mean": 77.11,
+      "pct_vs_N0": 11.3
+     },
+     {
+      "treat": "N4",
+      "mean": 74.5,
+      "pct_vs_N0": 7.5
+     },
+     {
+      "treat": "N5",
+      "mean": 73.89,
+      "pct_vs_N0": 6.7
+     }
+    ],
+    "max": {
+     "treat": "N3",
+     "mean": 77.11
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 69.28
+    }
+   },
+   "td": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 71.5,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 71.67,
+      "pct_vs_N0": 0.2
+     },
+     {
+      "treat": "N2",
+      "mean": 73.5,
+      "pct_vs_N0": 2.8
+     },
+     {
+      "treat": "N3",
+      "mean": 76.5,
+      "pct_vs_N0": 7.0
+     },
+     {
+      "treat": "N4",
+      "mean": 74.0,
+      "pct_vs_N0": 3.5
+     },
+     {
+      "treat": "N5",
+      "mean": 73.22,
+      "pct_vs_N0": 2.4
+     }
+    ],
+    "max": {
+     "treat": "N3",
+     "mean": 76.5
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 71.5
+    }
+   },
+   "si": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 0.97,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 0.99,
+      "pct_vs_N0": 2.1
+     },
+     {
+      "treat": "N2",
+      "mean": 1.0,
+      "pct_vs_N0": 3.1
+     },
+     {
+      "treat": "N3",
+      "mean": 1.01,
+      "pct_vs_N0": 4.1
+     },
+     {
+      "treat": "N4",
+      "mean": 1.01,
+      "pct_vs_N0": 4.1
+     },
+     {
+      "treat": "N5",
+      "mean": 1.01,
+      "pct_vs_N0": 4.1
+     }
+    ],
+    "max": {
+     "treat": "N3",
+     "mean": 1.01
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 0.97
+    }
+   },
+   "pt": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 2.88,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 3.34,
+      "pct_vs_N0": 16.0
+     },
+     {
+      "treat": "N2",
+      "mean": 3.34,
+      "pct_vs_N0": 16.0
+     },
+     {
+      "treat": "N3",
+      "mean": 3.74,
+      "pct_vs_N0": 29.9
+     },
+     {
+      "treat": "N4",
+      "mean": 4.52,
+      "pct_vs_N0": 56.9
+     },
+     {
+      "treat": "N5",
+      "mean": 4.69,
+      "pct_vs_N0": 62.8
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 4.69
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 2.88
+    }
+   }
+  },
+  "T5_quality": {
+   "tss": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 10.83,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 11.07,
+      "pct_vs_N0": 2.2
+     },
+     {
+      "treat": "N2",
+      "mean": 11.2,
+      "pct_vs_N0": 3.4
+     },
+     {
+      "treat": "N3",
+      "mean": 11.27,
+      "pct_vs_N0": 4.1
+     },
+     {
+      "treat": "N4",
+      "mean": 10.73,
+      "pct_vs_N0": -0.9
+     },
+     {
+      "treat": "N5",
+      "mean": 10.67,
+      "pct_vs_N0": -1.5
+     }
+    ],
+    "max": {
+     "treat": "N3",
+     "mean": 11.27
+    },
+    "min": {
+     "treat": "N5",
+     "mean": 10.67
+    }
+   },
+   "ta": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 0.71,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 0.77,
+      "pct_vs_N0": 8.5
+     },
+     {
+      "treat": "N2",
+      "mean": 0.82,
+      "pct_vs_N0": 15.5
+     },
+     {
+      "treat": "N3",
+      "mean": 0.8,
+      "pct_vs_N0": 12.7
+     },
+     {
+      "treat": "N4",
+      "mean": 0.83,
+      "pct_vs_N0": 16.9
+     },
+     {
+      "treat": "N5",
+      "mean": 0.85,
+      "pct_vs_N0": 19.7
+     }
+    ],
+    "max": {
+     "treat": "N5",
+     "mean": 0.85
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 0.71
+    }
+   },
+   "ratio": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 15.21,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 14.39,
+      "pct_vs_N0": -5.4
+     },
+     {
+      "treat": "N2",
+      "mean": 13.6,
+      "pct_vs_N0": -10.6
+     },
+     {
+      "treat": "N3",
+      "mean": 14.03,
+      "pct_vs_N0": -7.8
+     },
+     {
+      "treat": "N4",
+      "mean": 12.97,
+      "pct_vs_N0": -14.7
+     },
+     {
+      "treat": "N5",
+      "mean": 12.57,
+      "pct_vs_N0": -17.4
+     }
+    ],
+    "max": {
+     "treat": "N0",
+     "mean": 15.21
+    },
+    "min": {
+     "treat": "N5",
+     "mean": 12.57
+    }
+   }
+  },
+  "T6_color": {
+   "L": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 65.08,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 59.66,
+      "pct_vs_N0": -8.3
+     },
+     {
+      "treat": "N2",
+      "mean": 61.13,
+      "pct_vs_N0": -6.1
+     },
+     {
+      "treat": "N3",
+      "mean": 61.97,
+      "pct_vs_N0": -4.8
+     },
+     {
+      "treat": "N4",
+      "mean": 62.02,
+      "pct_vs_N0": -4.7
+     },
+     {
+      "treat": "N5",
+      "mean": 64.04,
+      "pct_vs_N0": -1.6
+     }
+    ],
+    "max": {
+     "treat": "N0",
+     "mean": 65.08
+    },
+    "min": {
+     "treat": "N1",
+     "mean": 59.66
+    }
+   },
+   "a": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 25.45,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 27.81,
+      "pct_vs_N0": 9.3
+     },
+     {
+      "treat": "N2",
+      "mean": 27.38,
+      "pct_vs_N0": 7.6
+     },
+     {
+      "treat": "N3",
+      "mean": 28.83,
+      "pct_vs_N0": 13.3
+     },
+     {
+      "treat": "N4",
+      "mean": 27.82,
+      "pct_vs_N0": 9.3
+     },
+     {
+      "treat": "N5",
+      "mean": 27.23,
+      "pct_vs_N0": 7.0
+     }
+    ],
+    "max": {
+     "treat": "N3",
+     "mean": 28.83
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 25.45
+    }
+   },
+   "b": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 34.97,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 32.35,
+      "pct_vs_N0": -7.5
+     },
+     {
+      "treat": "N2",
+      "mean": 32.91,
+      "pct_vs_N0": -5.9
+     },
+     {
+      "treat": "N3",
+      "mean": 31.26,
+      "pct_vs_N0": -10.6
+     },
+     {
+      "treat": "N4",
+      "mean": 32.95,
+      "pct_vs_N0": -5.8
+     },
+     {
+      "treat": "N5",
+      "mean": 34.39,
+      "pct_vs_N0": -1.7
+     }
+    ],
+    "max": {
+     "treat": "N0",
+     "mean": 34.97
+    },
+    "min": {
+     "treat": "N3",
+     "mean": 31.26
+    }
+   },
+   "ab": {
+    "changes": [
+     {
+      "treat": "N0",
+      "mean": 0.73,
+      "pct_vs_N0": 0.0
+     },
+     {
+      "treat": "N1",
+      "mean": 0.86,
+      "pct_vs_N0": 17.8
+     },
+     {
+      "treat": "N2",
+      "mean": 0.83,
+      "pct_vs_N0": 13.7
+     },
+     {
+      "treat": "N3",
+      "mean": 0.93,
+      "pct_vs_N0": 27.4
+     },
+     {
+      "treat": "N4",
+      "mean": 0.84,
+      "pct_vs_N0": 15.1
+     },
+     {
+      "treat": "N5",
+      "mean": 0.79,
+      "pct_vs_N0": 8.2
+     }
+    ],
+    "max": {
+     "treat": "N3",
+     "mean": 0.93
+    },
+    "min": {
+     "treat": "N0",
+     "mean": 0.73
+    }
+   }
+  }
+ },
+ "claim_checks": [
+  {
+   "claim": "土壤有机质 N4 vs N0 降低 42.4%",
+   "reported": -42.4,
+   "computed": -42.4,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "claim": "土壤有机质 N5 vs N0 降低 44.1%",
+   "reported": -44.1,
+   "computed": -44.1,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "claim": "速效钾 N3 vs N0 提高 113.7%",
+   "reported": 113.7,
+   "computed": 113.7,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "claim": "速效钾 N3 vs N5 提高 41.3%",
+   "reported": 41.3,
+   "computed": 41.3,
+   "delta": 0.0,
+   "pass": true
+  },
+  {
+   "claim": "可滴定酸 N5 vs N0 提高 19.7%",
+   "reported": 19.7,
+   "computed": 19.7,
+   "delta": 0.0,
+   "pass": true
+  }
+ ],
+ "correlation_checks": {
+  "T7_corr_nutrient": {
+   "name": "表7 土壤、叶片氮含量与果实养分间的相关性 (n=18)",
+   "n_cells": 18,
+   "n_starred": 1,
+   "mismatches": [],
+   "all_consistent": true,
+   "critical_values": {
+    "p05": 0.468,
+    "p01": 0.59
+   }
+  },
+  "T8_corr_quality": {
+   "name": "表8 土壤、叶片氮含量与果实品质及产量的相关性 (n=18)",
+   "n_cells": 21,
+   "n_starred": 7,
+   "mismatches": [],
+   "all_consistent": true,
+   "critical_values": {
+    "p05": 0.468,
+    "p01": 0.59
+   }
+  }
+ },
+ "fit_vs_observed": [
+  {
+   "key": "yield",
+   "x": 0.69,
+   "predicted": 35.45,
+   "observed": 38.62,
+   "label": "N2 株产实测 38.62 kg/株（正文）",
+   "residual_pct": -8.2
+  },
+  {
+   "key": "removal_N",
+   "x": 0.69,
+   "predicted": 50.3,
+   "observed": 53.82,
+   "label": "N2 果实氮带走量实测 53.82 g/株（正文）",
+   "residual_pct": -6.5
+  },
+  {
+   "key": "vc",
+   "x": 0.69,
+   "predicted": 594.87,
+   "observed": null,
+   "label": "N2 Vc 实测值正文未给出数字（仅图10）",
+   "residual_pct": null
+  }
+ ],
+ "counts": {
+  "treatments": 6,
+  "tables_transcribed": 8,
+  "equations": 12,
+  "equations_matched": 9
+ }
+}

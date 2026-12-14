@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从一篇施肥试验论文，到一套可复用的复现技能 · ai4s-workflow</title>
+<meta name="description" content="AI4S 第三次作业：以塔罗科血橙施氮梯度试验论文为对象，展示提出需求 → AI 生成 Skill → 调用实践 → 结果运用的完整过程。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-mark">AI</span>
+      <span>ai4s-workflow<small>WEEK-03 · AI4S PROJECT</small></span>
+    </div>
+    <nav class="nav">
+      <a href="#need">需求</a>
+      <a href="#skill">Skill</a>
+      <a href="#process">调用记录</a>
+      <a href="#charts">数据图表</a>
+      <a href="#checks">核对发现</a>
+      <a href="#apply">结果运用</a>
+      <a href="#reproduce">复现</a>
+      <a class="gh" href="https://github.com/FseanF123/ai4s-workflow" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-in">
+    <span class="eyebrow">第三次作业 · AI 生成 Skill 并实践</span>
+    <h1>从一篇施肥试验论文，<br>到一套<em>可复用的复现技能</em></h1>
+    <p class="lead">
+      以《三峡重庆库区施氮水平对塔罗科血橙树体养分、产量品质及土壤理化性质的影响》（中国农业科学，2019）为对象，
+      完整展示「提出需求 → AI 生成 Skill → 调用实践 → 结果运用」四段过程：把论文的 8 张表、12 个拟合方程转录为可核验的数据，
+      复算最适施氮量与推荐区间，并把结论落到可执行的施肥建议上。
+    </p>
+    <div class="chips">
+      <span class="chip">6 个施氮水平</span>
+      <span class="chip">8 张大表数字化</span>
+      <span class="chip">12 个二次方程复算</span>
+      <span class="chip">推荐年纯 N <b>0.63–0.86 kg/株</b></span>
+      <span class="chip">纯前端 · 无外部依赖</span>
+    </div>
+    <div class="cta">
+      <a class="btn btn-primary" href="#process">看完整过程 ↓</a>
+      <a class="btn btn-ghost" href="#charts">数据图表 ↓</a>
+      <a class="btn btn-ghost" href="https://github.com/FseanF123/ai4s-workflow" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+    </div>
+    <p class="hero-meta">FseanF123 · 学号 2026303120540 · 方申 · 提交方式：Issue 表单 · 站点由 GitHub Pages 发布</p>
+  </div>
+</section>
+
+<main>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="k">推荐年纯 N 用量</div>
+      <div class="v">0.63–0.86 <span style="font-size:14px;font-weight:500;color:var(--muted)">kg/株</span></div>
+      <div class="d">复算自 7 个果实相关拟合顶点（0.634–0.862），与原文结论一致</div>
+    </div>
+    <div class="kpi">
+      <div class="k">方程顶点与原文对照</div>
+      <div class="v">9 / 12</div>
+      <div class="d">原文给出最适值的 9 个方程全部复现一致；另 3 个原文未报告</div>
+    </div>
+    <div class="kpi">
+      <div class="k">正文百分比结论复算</div>
+      <div class="v">5 / 5</div>
+      <div class="d">有机质、速效钾、可滴定酸等 5 条变化率结论全部可复算通过</div>
+    </div>
+    <div class="kpi">
+      <div class="k">相关系数星号校验</div>
+      <div class="v">8 / 8</div>
+      <div class="d">表 7–8 的 8 个显著标记与 n=18 临界值（0.468 / 0.590）一致</div>
+    </div>
+  </div>
+
+  <!-- ================= 01 需求 ================= -->
+  <section id="need">
+    <div class="sec-head"><div class="sec-num">01</div><h2>需求提出：把论文结论变成可核验、可迁移的资产</h2></div>
+    <p class="sec-sub">
+      课题组（晚熟柑橘养分需求规律）在 week-01 已经引用过这篇论文的「以果定肥」思路与推荐施氮区间。
+      但原文的推荐值散落在表格、图注与正文中，单位横跨「尿素 kg/株」和「纯 N kg/株」，仅凭人工阅读无法确认结论是否自洽，也无法把方法迁移到下一篇论文。
+      于是提出需求：让 AI 生成一个可复用的 Skill，把这条复现链路固化下来。
+    </p>
+    <div class="grid-2 even">
+      <div class="card">
+        <h3><span class="dot"></span>要解决的三个问题</h3>
+        <ul>
+          <li><strong>口径混用：</strong>摘要写施氮水平 0–3 kg/株，图 9、图 10 的横轴却是 0–1.5；若不做单位换算，会直接读错「最适纯 N」的量级。</li>
+          <li><strong>结论不可验：</strong>「0.63–0.86 kg/株」是怎么来的？哪些指标贡献了下界与上界？拟合是否显著？</li>
+          <li><strong>方法不可复用：</strong>换一篇沃柑或水稻的施氮梯度论文，表格结构不同，是否还要从头再写一遍提取与复算脚本？</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>任务卡（给 Skill 的输入定义）</h3>
+        <ul>
+          <li><strong>对象：</strong>柑橘（果树）施氮梯度田间试验论文，含多处理表格与二次响应方程。</li>
+          <li><strong>输入：</strong>论文 DOI / 出版商 HTML 表格 / PDF；输出目录。</li>
+          <li><strong>产出：</strong>结构化数据集（<code>data/paper.json</code>）、复算结果（<code>analysis/results.json</code>）、可浏览网页（<code>docs/</code>）、过程记录（<code>process/run-log.md</code>）。</li>
+          <li><strong>验收：</strong>每个派生数字可追溯到原文表/图/方程；原文结论逐条对照；无法核验的内容必须明示边界、不得补造。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote">
+      <span class="lab">给 AI 的需求原文（节选）</span>
+      「请为『果树施氮梯度田间试验论文复现』设计一个可复用 Skill：能读取论文表格与拟合方程，区分尿素用量与纯氮用量两种口径，复算最适施氮量与较对照的变化率，核对原文结论是否自洽，并输出可追溯到表号/图号的网页报告。」
+    </div>
+  </section>
+
+  <!-- ================= 02 Skill ================= -->
+  <section id="skill">
+    <div class="sec-head"><div class="sec-num">02</div><h2>AI 生成 Skill：一份写好了「怎么做、怎么查」的程序性知识</h2></div>
+    <p class="sec-sub">
+      Skill 不是一句提示词，而是一份可被反复调用的工作手册：规定何时使用、输入输出、七步工作流、质检关卡与常见陷阱。
+      AI 生成的文件是 <a href="https://github.com/FseanF123/ai4s-workflow/blob/main/skills/citrus-n-trial-repro/SKILL.md" target="_blank" rel="noopener"><code>skills/citrus-n-trial-repro/SKILL.md</code></a>，
+      在「调用实践」阶段真实读取并逐条执行。
+    </p>
+    <div class="grid-2">
+      <div class="card">
+        <h3><span class="dot"></span>Skill 的七步工作流</h3>
+        <ul>
+          <li><strong>0 · 元数据：</strong>记录卷期、DOI、立地、试材、密度、处理设计、统计方法。</li>
+          <li><strong>1 · 表转录：</strong>表 1–8 解析为结构化 JSON，保留均值±SD、Duncan 字母、星号，不改动小数。</li>
+          <li><strong>2 · 口径核对（硬关卡）：</strong>逐处理核对「尿素 × 0.46 = 纯 N」，图/方程横轴用纯 N；两者都必须在图表上标注。</li>
+          <li><strong>3 · 解析复算：</strong>由 <em>y = ax² + bx + c</em> 计算顶点 x* = −b/2a、y* = c − b²/4a；比较原文报告值。</li>
+          <li><strong>4 · 变化率与合成：</strong>各指标相对 N0 的百分比；用果实相关指标顶点的 min–max 合成推荐区间。</li>
+          <li><strong>5 · 质检：</strong>百分比结论与原文比对、相关系数星号与临界值比对、拟合值 vs 实测值残差报告。</li>
+          <li><strong>6 · 可视化与发布：</strong>原生 SVG 图 + 静态页面；只展示模型能给与不能给的东西，并在图上标注 P 值与来源。</li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <h3><span class="dot"></span>四条设计原则</h3>
+          <ul>
+            <li><strong>只复算可解析的量。</strong>原文只给均值±SD，没有重复级原始数据，就不重跑方差分析、不重拟合——只做方程解析求解与逐项对照。</li>
+            <li><strong>双轨单位显式化。</strong>处理表以尿素记、模型与图以纯 N 记；换算系数 0.46 写进数据文件，而不是藏在脚本注释里。</li>
+            <li><strong>可追溯与可反驳。</strong>每个派生数字带来源（表 2 / 图 9 / 正文 2.1）与公式；结论不一致时给 <span class="badge warn">需复核</span>，不悄悄改数。</li>
+            <li><strong>边界声明。</strong>拟合是否显著、推荐区间由哪些顶点合成、哪些图未经数字化，都写在报告里。</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <h3><span class="dot"></span>一次真实的迭代（v1.0 → v1.1）</h3>
+          <p style="font-size:13.5px;color:var(--ink-2)">
+            初版 Skill 按摘要直接假设横轴是「施氮水平（kg/株）」。第一次对照图 9/图 10 时，发现 6 个点落在 0–1.38，
+            而非 0–3.0；查方法后确认：摘要里的 1–3 kg/株是<strong>尿素</strong>，图中横轴与表 2 的 x 是<strong>纯 N</strong>。
+            于是把「尿素/纯 N 双轨核对」提升为硬关卡，并在 Skill 里写明换算系数 0.46。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 03 调用记录 ================= -->
+  <section id="process">
+    <div class="sec-head"><div class="sec-num">03</div><h2>调用实践：按 Skill 走一遍，并如实记录每一步</h2></div>
+    <p class="sec-sub">
+      调用入口：在 DeepSeek Harness 中加载并读取 <code>citrus-n-trial-repro/SKILL.md</code>，按其工作流执行；
+      数据获取用浏览器抓取论文页面、PDF 与图件，复算与页面生成用本地 Python 与原生前端。
+      完整时间线见 <a href="https://github.com/FseanF123/ai4s-workflow/blob/main/process/run-log.md" target="_blank" rel="noopener"><code>process/run-log.md</code></a>。
+    </p>
+
+    <div class="stepper">
+      <div class="step"><div class="n">PHASE 01</div><h4>提出需求</h4><p>明确要核验论文、产出可追溯的数据与网页，并规定验收标准。</p><span class="tag">输入：任务卡</span></div>
+      <div class="step"><div class="n">PHASE 02</div><h4>生成 Skill</h4><p>AI 起草 SKILL.md：七步流程 + 硬关卡 + 质检清单，并在实践中迭代。</p><span class="tag">产物：SKILL.md</span></div>
+      <div class="step"><div class="n">PHASE 03</div><h4>调用实践</h4><p>读取 Skill，抓取论文，转录 8 张表与 12 个方程，运行复算脚本。</p><span class="tag">产物：paper.json / results.json</span></div>
+      <div class="step"><div class="n">PHASE 04</div><h4>结果运用</h4><p>把区间换算成尿素用量、每公顷用量与减量幅度，回到课题的施肥建议。</p><span class="tag">产物：施肥建议 + 本页</span></div>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <h3><span class="dot"></span>Skill 调用日志（摘要）</h3>
+      <ol class="log-list">
+        <li class="log-item">
+          <div class="t">STEP 0 · 读取 Skill 与元数据</div>
+          <h4>确认任务边界与输入</h4>
+          <p>读取 SKILL.md 的四条硬规则；登记论文卷期（2019, 52(5): 893–908）、DOI、立地（重庆万州）、试材（7 年生塔罗科血橙 / 枳橙砧）、密度 660 株/hm²。</p>
+          <div class="out">产出 <code>data/paper.json</code> 的 meta 与 treatments</div>
+        </li>
+        <li class="log-item">
+          <div class="t">STEP 1 · 抓取与转录</div>
+          <h4>HTML 表格解析 + PDF 正文补全</h4>
+          <p>出版商页面只含摘要、表格与图注，方法与正文在 PDF。用 pypdf 提取 16 页正文；从 HTML 解析表 1–8 → <code>tables_parsed.json</code>。</p>
+          <div class="out">8 张表、10 张图件；方法关键行：46% N 尿素、3 年试验、3 次重复、660 株/hm²</div>
+        </li>
+        <li class="log-item hot">
+          <div class="t">STEP 2 · 口径核对（硬关卡触发）</div>
+          <h4>发现并厘清：摘要「kg/株」= 尿素，图表 x 轴 = 纯 N</h4>
+          <p>6 个处理的纯 N = 0、0.46、0.69、0.92、1.15、1.38 kg/株，恰好落入图 9/10 的横轴范围；尿素 × 0.46 全部核对通过（表 0/1/1.5/2/2.5/3 → 0/0.46/0.69/0.92/1.15/1.38）。</p>
+          <div class="out">把「双轨单位」写回 Skill（v1.1）；<code>results.json.treatment_ladder</code> 保留逐行核对</div>
+        </li>
+        <li class="log-item">
+          <div class="t">STEP 3 · 复算</div>
+          <h4>12 个二次方程顶点、推荐区间、变化率</h4>
+          <p>用解析式 x*=−b/2a 复算 12 个方程的顶点；与原文报告的 9 个最适值逐一比对。用 7 个果实相关指标（产量、单果重、Vc、花色苷、N/P/K 带走量）的顶点合成推荐区间 = min–max = 0.634–0.862 → 0.63–0.86。</p>
+          <div class="out">检查：顶点一致 9/9（另有 3 个原文未报）；推荐区间与原文一致</div>
+        </li>
+        <li class="log-item">
+          <div class="t">STEP 4 · 质检</div>
+          <h4>原文结论逐条对照 + 显著性校验</h4>
+          <p>5 条正文百分比结论复算通过；表 7–8 共 8 个星号与 n=18 临界值完全一致；另做「拟合值 vs 实测值」残差抽查（产量 −8.2%、N 带走量 −6.5%），提示拟合证据强度有限。</p>
+          <div class="out">检查：5/5 通过；星号 8/8 一致；拟合残差已披露</div>
+        </li>
+        <li class="log-item">
+          <div class="t">STEP 5 · 可视化与页面</div>
+          <h4>原生 SVG 图表 + 静态报告</h4>
+          <p>由 <code>analysis/run_analysis.py</code> 生成 <code>docs/data.js</code>，前端用 SVG 绘制响应曲线、处理效应柱状图（带误差线+字母）、相关性热图与最优点阶梯图。</p>
+          <div class="out">本页即产物；无任何外部库或 CDN</div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 04 图表 ================= -->
+  <section id="charts">
+    <div class="sec-head"><div class="sec-num">04</div><h2>数据与图表：把论文的表格重画成可交互的证据</h2></div>
+    <p class="sec-sub">
+      所有图表只使用原文数据与系数；图中标注 <span class="badge ok">复算</span> 的数字由 <code>run_analysis.py</code> 生成。
+      可以切换指标查看 6 个处理的均值±SD 与显著性字母。
+    </p>
+
+    <div class="grid-2 even">
+      <div class="card panel">
+        <div class="panel-head">
+          <div class="h">响应曲线 <span>由原文拟合方程重绘（未重拟合）</span></div>
+          <select class="control" id="curveSel" aria-label="选择响应曲线"></select>
+        </div>
+        <div class="chart-box" id="curveChart"></div>
+        <div class="eqbox" id="curveEq"></div>
+        <div class="legend">
+          <span><i class="rec"></i>推荐区间 0.63–0.86 kg 纯N/株</span>
+          <span><i class="opt"></i>复算顶点</span>
+          <span><i class="line"></i>原文拟合曲线</span>
+        </div>
+        <p class="note-line" id="curveNote"></p>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-head">
+          <div class="h">处理效应 <span>均值 ± SD，字母为 Duncan 显著性</span></div>
+          <select class="control" id="barSel" aria-label="选择指标"></select>
+        </div>
+        <div class="chart-box" id="barChart"></div>
+        <div class="chips-row" id="barChips"></div>
+        <p class="note-line">相对 N0 的变化率由 <code>results.json</code> 复算；字母不同表示处理间差异达 P&lt;0.05。</p>
+      </div>
+    </div>
+
+    <div class="grid-2 even" style="margin-top:18px">
+      <div class="card panel">
+        <div class="panel-head">
+          <div class="h">相关性热图 <span>表 7 / 表 8，n=18，* P&lt;0.05，** P&lt;0.01</span></div>
+          <div class="seg" id="heatSeg">
+            <button data-key="T7_corr_nutrient" class="on">表 7（果实养分）</button>
+            <button data-key="T8_corr_quality">表 8（品质产量）</button>
+          </div>
+        </div>
+        <div class="chart-box" id="heatChart"></div>
+        <p class="note-line" id="heatNote"></p>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-head">
+          <div class="h">最优点阶梯 <span>每个指标的复算顶点与推荐区间</span></div>
+        </div>
+        <div class="chart-box" id="ladderChart"></div>
+        <p class="note-line">灰色为营养生长相关指标（不在「果实/品质」推荐区间的合成集合内）；箭头表示顶点超出试验范围（如春梢枝条方程）。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 05 核对与发现 ================= -->
+  <section id="checks">
+    <div class="sec-head"><div class="sec-num">05</div><h2>核对与发现：哪些对上了，哪些必须打问号</h2></div>
+    <p class="sec-sub">
+      Skill 的质检关卡输出：复算顶点与原文逐条对照、正文结论复算、相关系数星号一致性、拟合值与实测值残差。
+    </p>
+
+    <div class="card">
+      <h3><span class="dot"></span>A. 最适施氮量：原文 vs 复算（x* = −b / 2a）</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>指标</th><th>来源</th><th class="num">原文最适纯 N（kg/株）</th><th class="num">复算顶点 x*</th><th class="num">差值</th><th>判定</th></tr></thead>
+          <tbody id="optimaBody"></tbody>
+        </table>
+      </div>
+      <p class="note-line">说明：原文未报告最适值的 3 个方程，<code>status = no_reported</code>；其中秋梢两方程开口向上（a &gt; 0），在 0–1.38 范围内单调上升、无内部极大值。春梢枝条方程顶点 6.89 已在试验范围之外，不能外推为「最适施氮量」。</p>
+    </div>
+
+    <div class="grid-2 even" style="margin-top:18px">
+      <div class="card">
+        <h3><span class="dot"></span>B. 正文百分比结论复算</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>原文结论</th><th class="num">原文</th><th class="num">复算</th><th>判定</th></tr></thead>
+            <tbody id="claimsBody"></tbody>
+          </table>
+        </div>
+        <p class="note-line">允许 0.15 个百分点的四舍五入误差。</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>C. 相关系数星号一致性（n = 18）</h3>
+        <div id="corrSummary"></div>
+        <h3 style="margin-top:18px"><span class="dot"></span>D. 拟合曲线 vs N2 实测值</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>指标</th><th class="num">x = 0.69 预测</th><th class="num">实测</th><th class="num">残差</th></tr></thead>
+            <tbody id="spotBody"></tbody>
+          </table>
+        </div>
+        <p class="note-line">拟合方程并未穿过 N2 实测点：产量 R²=0.82、P=0.077，单果重 P=0.137，花色苷 P=0.083 —— 原文的「最适值」应理解为趋势外推，而非统计显著的精确最优点。</p>
+      </div>
+    </div>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="fnum">01</div>
+        <h4>单位口径：读错一次，结论差 2 倍</h4>
+        <p>摘要中的 0–3 kg/株 是<strong>尿素</strong>；表 2 与图 9/10 的自变量是<strong>纯 N</strong>（0–1.38 kg/株）。推荐区间 0.63–0.86 kg 纯 N/株 换算成尿素约为 1.37–1.87 kg/株。若把 0.63–0.86 当作尿素用量，会低估推荐施肥约一半。</p>
+        <div class="verdict">质检判定：口径核对通过；已作为 Skill 硬关卡。</div>
+      </div>
+      <div class="finding">
+        <div class="fnum">02</div>
+        <h4>「0.63–0.86」不是单一模型，而是 7 个最优点的包络</h4>
+        <p>下界 0.634 来自果实 P₂O₅ 带走量方程，上界 0.862 来自 Vc 方程；7 个果实相关方程中仅 4 个 P&lt;0.05（N/P/K 带走量、Vc），产量、单果重、花色苷的拟合 P 值均 &gt;0.05。区间两端都带有模型不确定性。</p>
+        <div class="verdict">质检判定：区间可复现；证据强度需在结论中声明。</div>
+      </div>
+      <div class="finding">
+        <div class="fnum">03</div>
+        <h4>推荐区间换算到每公顷后高于文中引用的经验值</h4>
+        <p>按 660 株/hm² 换算：0.63–0.86 kg/株 = 416–568 kg 纯 N/hm²；而论文自己引用「柑橘园纯 N 投入一般 150–300 kg/hm²」、三峡库区 2010 年均值 409.7 kg/hm²。说明「最适区间」强烈依赖树龄、密度与目标产量，跨区套用必须先换算。</p>
+        <div class="verdict">质检判定：需换算与本地化；不得直接跨区照搬数字。</div>
+      </div>
+      <div class="finding">
+        <div class="fnum">04</div>
+        <h4>能复算的与不能复算的，明确分开</h4>
+        <p>本复现完成了：表 1–8 数字化、12 个方程顶点、变化率、星号校验。未做：重跑方差分析（无原始重复值）、数字化图 9/10 的散点、重新拟合曲线。所有图表均不把「趋势」写成「因果」。</p>
+        <div class="verdict">质检判定：边界已声明，符合 Skill 第 0 与第 6 步。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 06 运用 ================= -->
+  <section id="apply">
+    <div class="sec-head"><div class="sec-num">06</div><h2>结果运用：把「推荐区间」翻译成可执行的施肥建议</h2></div>
+    <p class="sec-sub">
+      依据复算结果，针对三峡重庆库区 7 年生枳橙砧塔罗科血橙，给出年度纯 N、尿素折算、分次施用与减量幅度；
+      同时保留实验固定的 P₂O₅ 2.5 kg/株 与 K₂O 1.5 kg/株。
+    </p>
+    <div class="apply-grid">
+      <div class="rec-card">
+        <div class="rec-big">0.63–0.86<small>kg 纯 N / 株 / 年</small></div>
+        <div class="rec-sub">≈ 尿素 1.37–1.87 kg/株（尿素含 N 46%）；分 3 月、7 月各 50% 施入。</div>
+        <div class="rec-rows">
+          <div class="rec-row"><div class="k">每公顷纯 N（660 株/hm²）</div><div class="v">416–568 kg/hm²</div></div>
+          <div class="rec-row"><div class="k">试验最优处理 N2</div><div class="v">0.69 kg 纯 N/株</div></div>
+          <div class="rec-row"><div class="k">较 N5（3.0 kg 尿素/株）</div><div class="v">尿素减少 37.8%–54.4%</div></div>
+          <div class="rec-row"><div class="k">较 N4（2.5 kg 尿素/株）</div><div class="v">尿素减少 25.3%–45.2%</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>放回课题：与「以果定肥」的衔接</h3>
+        <ul>
+          <li><strong>带走量 vs 施入量：</strong>N2 处理果实带走 N 53.82 g/株、P₂O₅ 15.92 g/株、K₂O 63.31 g/株；施用纯 N 690 g/株，果实带走量仅占约 7.8%。这说明「以果定肥」不能简单等于「按带走量补回」，还需考虑土壤供给、树体贮藏与利用率。</li>
+          <li><strong>养分顺序：</strong>N2 下果实带走量 K₂O &gt; N &gt; P₂O₅（63.31 / 53.82 / 15.92 g/株），与 week-01 的结论一致：钾是果实带走最多的元素，「减氮稳钾」有本试验证据。</li>
+          <li><strong>本地化：</strong>推荐区间建立在重庆万州、7 年生、660 株/hm²、目标产量约 38.6 kg/株 的试验上；迁移到其他密度或树龄时，用「kg/株 × 密度」重新换算，并做本地梯度试验验证。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 07 复现 ================= -->
+  <section id="reproduce">
+    <div class="sec-head"><div class="sec-num">07</div><h2>复现方式与仓库结构</h2></div>
+    <p class="sec-sub">仓库为纯静态、无外部依赖；数据来自论文公开页面与 PDF，未使用任何受限数据。</p>
+    <div class="grid-2 even">
+      <div class="card">
+        <h3><span class="dot"></span>三步复现</h3>
+        <ul>
+          <li>把出版商页面解析出的表 1–8 保存为 <code>data/tables_parsed.json</code>（已随仓库提供）。</li>
+          <li>运行 <code>python analysis/build_paper_json.py</code> → 生成 <code>data/paper.json</code>。</li>
+          <li>运行 <code>python analysis/run_analysis.py</code> → 生成 <code>analysis/results.json</code> 与 <code>docs/data.js</code>；打开 <code>docs/index.html</code> 即可查看本页。</li>
+        </ul>
+        <p class="note-line">换一篇结构相同的论文：替换 <code>data/tables_parsed.json</code> 与 <code>build_paper_json.py</code> 中的表结构映射，页面框架与检查逻辑无需重写。</p>
+      </div>
+      <div class="card">
+        <h3><span class="dot"></span>仓库文件</h3>
+        <ul>
+          <li><code>skills/citrus-n-trial-repro/SKILL.md</code> — 本次生成的 Skill</li>
+          <li><code>data/paper.json</code> · <code>data/tables_parsed.json</code> — 数字化数据</li>
+          <li><code>analysis/build_paper_json.py</code> · <code>analysis/run_analysis.py</code> · <code>analysis/results.json</code> — 复算</li>
+          <li><code>docs/index.html</code> · <code>style.css</code> · <code>app.js</code> · <code>data.js</code> — 页面与图表</li>
+          <li><code>process/run-log.md</code> — 需求 → Skill → 调用 → 运用的完整记录</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote" style="margin-top:20px">
+      <span class="lab">AI 使用与数据声明</span>
+      本仓库的数据提取、复算脚本、图表与页面由 AI 助手（DeepSeek Harness）按 SKILL.md 流程生成；论文数据来自公开出版商页面（DOI: 10.3864/j.issn.0578-1752.2019.05.011），版权归《中国农业科学》编辑部，本仓库仅保存用于复现的数值与引用说明。AI 未访问任何受限数据；所有派生数字均可由 <code>analysis/run_analysis.py</code> 重算。
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>
+      <strong>ai4s-workflow · AI4S 第三次作业</strong>
+      提出需求 → AI 生成 Skill → 调用实践 → 结果运用
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/FseanF123/ai4s-workflow" target="_blank" rel="noopener">GitHub 仓库</a>
+      <a href="https://www.chinaagrisci.com/CN/10.3864/j.issn.0578-1752.2019.05.011" target="_blank" rel="noopener">原论文 DOI</a>
+      <a href="https://FseanF123.github.io/ai4s-workflow/" target="_blank" rel="noopener">GitHub Pages</a>
+    </div>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
